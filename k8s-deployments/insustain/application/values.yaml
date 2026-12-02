@@ -63,7 +63,7 @@ frontend:
 ingress:
   enabled: false
   className: traefik
-  host: ""
-  tlsSecretName: ""
+  host: "insustain-api.intendproject.eu"
+  tlsSecretName: "insustain-api-tls"
   # Empty omits cert-manager integration (for externally managed TLS).
   clusterIssuer: ""
