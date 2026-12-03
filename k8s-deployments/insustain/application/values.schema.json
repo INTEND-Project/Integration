@@ -90,16 +90,52 @@
       }
     },
     "ingress": {
-      "type": "object", "required": ["enabled", "host", "className", "tlsSecretName", "clusterIssuer"],
+      "type": "object",
+      "required": ["frontend", "backend"],
       "properties": {
-        "enabled": {"type": "boolean"},
-        "host": {"type": "string"},
-        "className": {"type": "string", "minLength": 1},
-        "tlsSecretName": {"type": "string"},
-        "clusterIssuer": {"type": "string"}
-      },
-      "if": {"properties": {"enabled": {"const": true}}},
-      "then": {"properties": {"host": {"minLength": 1}}}
+        "frontend": {
+          "type": "object",
+          "required": ["enabled", "host", "className", "tlsSecretName", "clusterIssuer"],
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "host": {"type": "string"},
+            "className": {"type": "string", "minLength": 1},
+            "tlsSecretName": {"type": "string"},
+            "clusterIssuer": {"type": "string"}
+          },
+          "if": {
+            "properties": {
+              "enabled": {"const": true}
+            }
+          },
+          "then": {
+            "properties": {
+              "host": {"minLength": 1}
+            }
+          }
+        },
+        "backend": {
+          "type": "object",
+          "required": ["enabled", "host", "className", "tlsSecretName", "clusterIssuer"],
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "host": {"type": "string"},
+            "className": {"type": "string", "minLength": 1},
+            "tlsSecretName": {"type": "string"},
+            "clusterIssuer": {"type": "string"}
+          },
+          "if": {
+            "properties": {
+              "enabled": {"const": true}
+            }
+          },
+          "then": {
+            "properties": {
+              "host": {"minLength": 1}
+            }
+          }
+        }
+      }
     }
   }
 }
