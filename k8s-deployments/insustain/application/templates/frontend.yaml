@@ -68,26 +68,26 @@ spec:
     - name: http
       port: {{ .Values.frontend.service.port }}
       targetPort: http
-{{- if .Values.ingress.enabled }}
+{{- if .Values.ingress.frontend.enabled }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: insustain-frontend
-  {{- if .Values.ingress.clusterIssuer }}
+  {{- if .Values.ingress.frontend.clusterIssuer }}
   annotations:
-    cert-manager.io/cluster-issuer: {{ .Values.ingress.clusterIssuer | quote }}
+    cert-manager.io/cluster-issuer: {{ .Values.ingress.frontend.clusterIssuer | quote }}
   {{- end }}
 spec:
-  ingressClassName: {{ .Values.ingress.className | quote }}
-  {{- if .Values.ingress.tlsSecretName }}
+  ingressClassName: {{ .Values.ingress.frontend.className | quote }}
+  {{- if .Values.ingress.frontend.tlsSecretName }}
   tls:
     - hosts:
-        - {{ required "ingress.host is required when TLS is enabled" .Values.ingress.host | quote }}
-      secretName: {{ .Values.ingress.tlsSecretName | quote }}
+        - {{ required "ingress.frontend.host is required when TLS is enabled" .Values.ingress.frontend.host | quote }}
+      secretName: {{ .Values.ingress.frontend.tlsSecretName | quote }}
   {{- end }}
   rules:
-    - host: {{ required "ingress.host is required when ingress is enabled" .Values.ingress.host | quote }}
+    - host: {{ required "ingress.frontend.host is required when ingress is enabled" .Values.ingress.frontend.host | quote }}
       http:
         paths:
           - path: /

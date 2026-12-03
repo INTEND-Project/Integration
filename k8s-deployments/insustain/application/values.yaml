@@ -61,9 +61,17 @@ frontend:
 # No public hostname is assumed here. The Integration administrator can add
 # the cluster's approved Ingress/hostname after coordinating access controls.
 ingress:
-  enabled: false
-  className: traefik
-  host: "insustain-api.intendproject.eu"
-  tlsSecretName: "insustain-api-tls"
-  # Empty omits cert-manager integration (for externally managed TLS).
-  clusterIssuer: ""
+  frontend:
+    enabled: false
+    className: traefik
+    host: "insustain-app.intendproject.eu"
+    tlsSecretName: "insustain-app-tls"
+    # Empty omits cert-manager integration (for externally managed TLS).
+    clusterIssuer: "letsencrypt-production"
+  backend:
+    enabled: true
+    className: traefik
+    host: "insustain-api.intendproject.eu"
+    tlsSecretName: "insustain-api-tls"
+    # Empty omits cert-manager integration (for externally managed TLS).
+    clusterIssuer: "letsencrypt-production"
