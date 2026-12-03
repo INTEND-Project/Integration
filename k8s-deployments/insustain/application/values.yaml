@@ -61,7 +61,7 @@ frontend:
 # No public hostname is assumed here. The Integration administrator can add
 # the cluster's approved Ingress/hostname after coordinating access controls.
 ingress:
-  enabled: true
+  enabled: false
   className: traefik
   host: "insustain-api.intendproject.eu"
   tlsSecretName: "insustain-api-tls"
