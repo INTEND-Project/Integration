@@ -14,7 +14,7 @@ metadata:
   name: insustain-api
   annotations:
     cert-manager.io/cluster-issuer: {{ .Values.ingress.backend.clusterIssuer | quote }}
-    traefik.ingress.kubernetes.io/router.middlewares: basic-auth@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: insustain-basic-auth@kubernetescrd
 
 spec:
   ingressClassName: {{ .Values.ingress.backend.className | quote }}
