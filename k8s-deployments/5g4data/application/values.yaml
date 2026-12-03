@@ -98,11 +98,11 @@ simulatorAgentKernel:
     contextLimit: "10"
 
   package:
-    enableLoad: true
-    domainPackageDir: "../SimulatorAgentPackages/5g4data-intent-generating-agent"
-    skillFile: "../SimulatorAgentPackages/5g4data-intent-generating-agent/skills/SKILL.md"
+    enableLoad: false
+    domainPackageDir: "./"
+    skillFile: "./skills/SKILL.md"
     systemPromptFile: "./SYSTEM_PROMPT.md"
-    shaclShapesFile: "../SimulatorAgentPackages/5g4data-intent-generating-agent/validation/skill_subset_intent_shapes.ttl"
+    shaclShapesFile: "./validation/skill_subset_intent_shapes.ttl"
     shaclMaxRetries: 2
     intentReportIntervalMinutes: 10
 

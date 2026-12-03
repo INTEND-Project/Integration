@@ -21,17 +21,24 @@ jobs:
         include:
           - image: flask-app
             context: 5G4Data-Tutorial
+            file: 5G4Data-Tutorial/Dockerfile
           - image: workload-catalog
             context: Workload-Catalog
+            file: Workload-Catalog/Dockerfile
           - image: a2a-registry-backend
             context: AgenticDataSimulator/a2a-registry/backend
+            file: AgenticDataSimulator/a2a-registry/backend/Dockerfile
           - image: a2a-registry-website
             context: AgenticDataSimulator/a2a-registry/website
+            file: AgenticDataSimulator/a2a-registry/website/Dockerfile
             build-args: |
               PUBLIC_SITE_BASE=${{ vars.A2A_PUBLIC_SITE_BASE }}
               PUBLIC_API_URL=${{ vars.A2A_PUBLIC_API_URL }}
           - image: simulator-agent-kernel
-            context: AgenticDataSimulator/SimulatorAgentKernel
+            context: AgenticDataSimulator
+            file: .integration/docker/5g4data/simulator-agent-kernel/Dockerfile
+            build-args: |
+              AGENT_PACKAGE=5g4data-intent-generating-agent
 
     permissions:
       contents: read
@@ -43,6 +50,12 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: INTEND-Project/5G4Data-public
+
+      - name: Checkout integration repository
+        if: startsWith(matrix.file, '.integration/')
+        uses: actions/checkout@v6
+        with:
+          path: .integration
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -71,7 +84,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./${{ matrix.context }}
-          file: ./${{ matrix.context }}/Dockerfile
+          file: ./${{ matrix.file }}
           build-args: ${{ matrix.build-args }}
           push: true
           platforms: linux/amd64
